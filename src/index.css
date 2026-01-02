@@ -1,0 +1,291 @@
+:root {
+  /* Brand Colors - Constant across themes */
+  --brand-navy: #0f172a;
+  /* Deep Slate */
+  --brand-blue: #3b82f6;
+  /* Vivid Blue */
+  --brand-amber: #f59e0b;
+  /* Accent Amber */
+  --brand-red: #cc0000;
+  /* KD Logo Red */
+
+  /* Light Theme Mappings */
+  --page-bg: #f8fafc;
+  --card-bg: #ffffff;
+  --surface-alt: #f1f5f9;
+  /* Light Gray for alternating sections */
+
+  --text-main: #0f172a;
+  /* Darkest Slate */
+  --text-secondary: #334155;
+  /* Dark Slate */
+  --text-muted: #64748b;
+  /* Medium Slate */
+  --text-inverse: #ffffff;
+  /* White text on dark backgrounds */
+
+  --border-color: #e2e8f0;
+
+  /* Component Specific */
+  --hero-bg: var(--brand-navy);
+  --header-bg: #ffffff;
+  --nav-link-color: var(--text-main);
+
+  --primary-btn: var(--brand-blue);
+  --accent-btn: var(--brand-amber);
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, Avenir, Helvetica, Arial, sans-serif;
+  --font-heading: 'Outfit', sans-serif;
+
+  /* Spacing */
+  --container-padding: 2rem;
+  --max-width: 1200px;
+}
+
+[data-theme='dark'] {
+  /* Dark Theme Mappings */
+  --page-bg: #020617;
+  /* Almost Black Slate */
+  --card-bg: #1e293b;
+  /* Dark Slate */
+  --surface-alt: #0f172a;
+  /* Deep Slate */
+
+  --text-main: #f1f5f9;
+  /* Off-White */
+  --text-secondary: #cbd5e1;
+  /* Light Gray */
+  --text-muted: #94a3b8;
+  /* Muted Blue-Gray */
+  --text-inverse: #ffffff;
+
+  --border-color: #334155;
+
+  /* Component Specific */
+  --hero-bg: #0f172a;
+  /* Keep Hero dark, maybe slightly lighter than page bg or same */
+  --header-bg: #1e293b;
+  --nav-link-color: var(--text-main);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--page-bg);
+  color: var(--text-main);
+  line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 1rem;
+  color: var(--text-main);
+  /* Changed from fixed primary to adaptive */
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+  transition: color 0.3s ease;
+}
+
+ul {
+  list-style: none;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  font-family: inherit;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* Utilities */
+.container {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 var(--container-padding);
+}
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 0.5rem;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+
+.btn-primary {
+  background: var(--primary-btn);
+  color: white;
+  box-shadow: 0 4px 6px -1px rgba(59, 130, 246, 0.5);
+}
+
+.btn-primary:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.btn-accent {
+  background: var(--accent-btn);
+  color: white;
+  box-shadow: 0 4px 6px -1px rgba(245, 158, 11, 0.5);
+}
+
+.btn-accent:hover {
+  filter: brightness(1.1);
+  transform: translateY(-2px);
+}
+
+.section {
+  padding: 4rem 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 3rem;
+  position: relative;
+  display: inline-block;
+  width: 100%;
+  color: var(--text-main);
+}
+
+.section-title::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  background: var(--brand-blue);
+  margin: 0.5rem auto 0;
+  border-radius: 2px;
+}
+
+/* Border Animation Utility */
+@keyframes border-glow {
+
+  0%,
+  100% {
+    border-color: var(--border-color);
+    box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  }
+
+  50% {
+    border-color: var(--brand-blue);
+    box-shadow: 0 0 10px rgba(59, 130, 246, 0.3);
+  }
+}
+
+.border-animate:hover {
+  animation: border-glow 1.5s infinite;
+}
+
+.card {
+  background-color: var(--card-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+/* Specific component overrides for dark mode compatibility */
+.header {
+  background-color: var(--header-bg) !important;
+  color: var(--text-main);
+  transition: background-color 0.3s ease;
+}
+
+.mega-menu {
+  background-color: var(--card-bg) !important;
+  border-color: var(--border-color) !important;
+  color: var(--text-main);
+}
+
+.nav-links li a {
+  color: var(--nav-link-color) !important;
+  transition: color 0.3s;
+}
+
+.nav-links li a:hover {
+  color: var(--brand-blue) !important;
+}
+
+/* Gradient Border Button Animation */
+@keyframes gradient-border-run {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.btn-gradient-border {
+  position: relative;
+  background: transparent;
+  color: var(--text-inverse);
+  padding: 1rem 2rem;
+  font-size: 1.1rem;
+  border-radius: 4px;
+  /* variable if needed */
+  z-index: 1;
+  border: none;
+  /* remove default border */
+  overflow: hidden;
+  transition: color 0.3s;
+}
+
+.btn-gradient-border::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 4px;
+  padding: 2px;
+  /* Border thickness */
+  background: linear-gradient(45deg, #ff0000, #ff7300, #fffb00, #48ff00, #00ffd5, #002bff, #7a00ff, #ff00c8, #ff0000);
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  background-size: 400% 400%;
+  animation: gradient-border-run 4s ease infinite;
+}
+
+.btn-gradient-border:hover {
+  color: var(--brand-amber);
+  box-shadow: 0 0 15px rgba(255, 255, 255, 0.2);
+}
+
+.top-bar {
+  background-color: var(--brand-navy) !important;
+  /* Always dark for contrast with white text */
+  color: white !important;
+}
+
+```
